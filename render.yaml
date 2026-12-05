@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: rutasica
+    runtime: docker
+    plan: starter            # los planes gratuitos no tienen disco: perderías la base de datos
+    healthCheckPath: /health
+    disk: { name: data, mountPath: /data, sizeGB: 1 }
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: DB_PATH, value: /data/rutasica.db }
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: ADMIN_EMAIL, sync: false }
+      - { key: ADMIN_PASSWORD, sync: false }
+      - { key: ODOO_URL, sync: false }
+      - { key: ODOO_DB, sync: false }
+      - { key: ODOO_USER, sync: false }
+      - { key: ODOO_API_KEY, sync: false }
